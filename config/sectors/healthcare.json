@@ -1,0 +1,7 @@
+{
+  "id": "healthcare",
+  "label": "Healthcare",
+  "order": 4,
+  "enabled": false,
+  "home": false
+}

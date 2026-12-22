@@ -15,13 +15,51 @@
   "headlines": {
     "lookbackDays": 45,
     "maxItems": 5,
-    "exclude": "airworthiness directives|airspace|area navigation|information collection|submission (for|to) (omb|the office)|sunshine act|public meeting|special permit|temporary denial|denying export|denial of export|petition for (waiver|exemption)|environmental impact|technical amendment|correction|privacy act|system of records",
+    "maxPerGroup": 2,
+    "groupCaps": { "building_products": 1 },
+    "exclude":"airworthiness directives|airspace|area navigation|information collection|submission (for|to) (omb|the office)|sunshine act|public meeting|special permit|temporary denial|denying export|denial of export|petition for (waiver|exemption)|environmental impact|technical amendment|correction|privacy act|system of records",
     "queries": [
       {
         "group": "aero_defense",
         "types": ["RULE", "PRORULE"],
         "agencies": ["industry-and-security-bureau", "defense-acquisition-regulations-system", "defense-department", "state-department"],
         "include": "\\bexport|\\barms\\b|munitions|defense|\\bspace\\b|aircraft|entity list|industrial base"
+      },
+      {
+        "group": "transportation",
+        "types": ["RULE", "PRORULE"],
+        "agencies": ["federal-motor-carrier-safety-administration", "federal-railroad-administration", "surface-transportation-board", "maritime-administration", "federal-maritime-commission", "pipeline-and-hazardous-materials-safety-administration"]
+      },
+      {
+        "group": "transportation",
+        "types": ["NOTICE"],
+        "agencies": ["surface-transportation-board"],
+        "include": "-control(-| and merger)|\\bmerger\\b|acquisition of control",
+        "exclude": "exemption|abandonment|trail use"
+      },
+      {
+        "group": "trade",
+        "types": ["NOTICE", "RULE"],
+        "agencies": ["industry-and-security-bureau", "trade-representative-office-of-united-states"],
+        "include": "\\b232\\b|\\b301\\b|tariff|onshoring|steel|aluminum|copper|lumber|machinery|robot|drone"
+      },
+      {
+        "group": "trade",
+        "types": ["PRESDOCU"],
+        "include": "tariff|adjusting imports|steel|aluminum|copper|lumber|timber|defense industrial|manufactur|shipbuilding|maritime|aviation|drone|critical mineral"
+      },
+      {
+        "group": "building_products",
+        "types": ["NOTICE"],
+        "agencies": ["international-trade-administration"],
+        "include": "(lumber|cement|steel|aluminum|nails|pipe|glass|tile|cabinet|gypsum)[\\s\\S]*(antidumping|countervailing)",
+        "require": "duty orders?($|;)|final affirmative determination"
+      },
+      {
+        "group": "business_services",
+        "types": ["RULE", "PRORULE"],
+        "agencies": ["wage-and-hour-division", "federal-acquisition-regulation-system", "general-services-administration"],
+        "include": "acquisition regulation|contractor|overtime|\\bwage|joint employ"
       }
     ]
   }

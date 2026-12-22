@@ -1,0 +1,7 @@
+{
+  "id": "financials-real-estate",
+  "label": "Financials & Real Estate",
+  "order": 5,
+  "enabled": false,
+  "home": false
+}

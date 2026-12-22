@@ -1,0 +1,7 @@
+{
+  "id": "technology",
+  "label": "Technology",
+  "order": 1,
+  "enabled": false,
+  "home": false
+}

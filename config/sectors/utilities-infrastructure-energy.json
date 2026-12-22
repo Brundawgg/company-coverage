@@ -1,0 +1,7 @@
+{
+  "id": "utilities-infrastructure-energy",
+  "label": "Utilities, Infrastructure & Energy",
+  "order": 2,
+  "enabled": false,
+  "home": false
+}

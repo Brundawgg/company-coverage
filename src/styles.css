@@ -1,0 +1,178 @@
+/* A printed morning note: serif type, thin rules, no boxes around stories.
+   The build copies this file into each page. Keep to the six colors and the spacing
+   steps of 4, 8, 16, 24, 32, 48 and 64px; the page check refuses other colors. */
+
+:root {
+  color-scheme: light dark;
+  --paper: #FFFFFF;
+  --surface: #F4F4F1;
+  --accent: #1A4B84;
+  --ink: #1A1A1A;
+  --muted: #56565A;
+  --rule: #C9C9C4;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #121212;
+    --surface: #1D1D1C;
+    --accent: #93BCEB;
+    --ink: #E8E6E1;
+    --muted: #A9A7A1;
+    --rule: #3D3D3A;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* One column: 640px of text with 16px at each side. The body itself is as wide as the
+   screen, so the tab row can run from edge to edge. */
+body {
+  padding-bottom: 64px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Charter, "Bitstream Charter", "Sitka Text", Cambria, serif;
+  font-size: 1rem;
+  font-variant-numeric: lining-nums;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+h1 { font-size: 1.75rem; line-height: 1.2; }
+h2 { font-size: 0.875rem; }
+h3 { font-size: 1.25rem; line-height: 1.25; }
+h4 { font-size: 1rem; }
+h1, h2, h3, h4, strong { font-weight: 700; }
+ul { list-style: none; }
+
+/* A link is a box at least 24px tall that wraps as one piece; the margin keeps line spacing even. */
+a {
+  display: inline-block;
+  margin: -4px 0;
+  padding: 4px 0;
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+a:visited { color: var(--accent); }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+body > header, body > main, body > footer {
+  width: min(100% - 32px, 640px);
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.updated, .meta, .sources, footer {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.sample-label { font-size: 0.875rem; font-weight: 700; }
+
+.masthead {
+  padding: 24px 0 8px;
+  border-bottom: 2px solid var(--ink);
+}
+/* Sector tabs: one line that swipes sideways below 900px, starting level with the text. */
+.tabs {
+  display: flex;
+  overflow-x: auto;
+  padding: 0 max(16px, 50% - 320px);
+  border-bottom: 1px solid var(--rule);
+}
+.tabs a {
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-height: 48px;
+  margin: 0;
+  padding: 0 8px;
+  border-bottom: 2px solid transparent;
+  font-size: 0.875rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.tabs a, .tabs a:visited { color: var(--muted); }
+.tabs a[aria-current="page"] {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+}
+.tabs a:focus-visible { outline-offset: -4px; }
+
+.not-set-up { margin: 24px 0 48px; }
+
+.notice {
+  margin-top: 16px;
+  padding: 8px 16px;
+  border: 1px solid var(--ink);
+}
+
+/* Each section starts under a heavy rule. */
+.columns { margin-top: 24px; }
+.news section, .company {
+  padding-top: 16px;
+  border-top: 2px solid var(--ink);
+}
+.news > * + *, .company { margin-top: 24px; }
+
+/* Thin rules sit between items, with none after the last. */
+li, article { padding: 16px 0; }
+li + li, article + article { border-top: 1px solid var(--rule); }
+li:last-child, article:last-child { padding-bottom: 0; }
+
+article > * + * { margin-top: 8px; }
+.notices > h3 { margin-top: 16px; }
+.notices > h3 + p { margin-top: 8px; }
+
+/* The featured company is the only tinted area. */
+.company {
+  padding: 16px;
+  background: var(--surface);
+}
+.company > * + * { margin-top: 8px; }
+.company > h4 + p { margin-top: 4px; }
+
+h2 + .meta, h3 + .meta, .title + .meta, .sample-label + h3 { margin-top: 4px; }
+article > h3 + .meta, article > .sample-label + h3 { margin-top: 4px; }
+
+.closing {
+  margin-top: 48px;
+  padding: 16px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  text-align: center;
+}
+footer { margin-top: 16px; }
+
+/* On a phone the tint runs edge to edge, so the text is not narrowed. */
+@media (max-width: 639.98px) {
+  .columns > .company { margin-right: -16px; margin-left: -16px; }
+}
+
+/* Laptop: news on the left, the company on the right, level at the top. */
+@media (min-width: 900px) {
+  body > header, body > main, body > footer, body > .tabs {
+    width: min(100% - 64px, 1008px);
+    margin-right: auto;
+    margin-left: auto;
+  }
+  .tabs {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    padding: 0;
+  }
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 32px;
+    align-items: start;
+  }
+  .columns > .company { margin-top: 0; }
+  .news.full { grid-column: 1 / -1; }
+}

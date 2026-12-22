@@ -1,0 +1,7 @@
+{
+  "id": "consumer",
+  "label": "Consumer",
+  "order": 3,
+  "enabled": false,
+  "home": false
+}

@@ -1,0 +1,72 @@
+{
+  "stories": [
+    {
+      "id": "sample-freight-deal",
+      "sample": true,
+      "type": "Deal",
+      "status": "Announced",
+      "headline": "Example Freight Co. agrees to buy Demo Trucking for $1.2 billion",
+      "written": "2026-12-22",
+      "what": "Example Freight Co. agreed to buy Demo Trucking for $1.2 billion in cash, in this made-up example. Demo Trucking runs short regional routes in the Southeast, where Example has few terminals. The deal is expected to close in the third quarter if regulators approve it.",
+      "why": "Buying a local network is faster than building one. More freight on the same routes lowers the cost of each shipment, because fixed costs such as terminals are spread over more revenue. This is called operating leverage.",
+      "helps": "carriers with dense regional networks, which may now draw bids.",
+      "hurts": "smaller rivals, which face a larger competitor on price.",
+      "sources": []
+    },
+    {
+      "id": "sample-aerospace-forecast",
+      "sample": true,
+      "type": "Company news",
+      "status": "Announced",
+      "headline": "Sample Aerospace raises its full-year sales forecast as orders build",
+      "written": "2026-12-22",
+      "what": "Sample Aerospace, an invented parts maker, raised its forecast for full-year sales growth from 6 percent to 9 percent. The company said orders for engine parts and landing gear have outrun shipments for three quarters.",
+      "why": "Orders show demand before it reaches sales. The company's book-to-bill, which is orders received divided by sales billed, was 1.2 in the latest quarter. A figure above 1 means the backlog, the work ordered but not yet delivered, is growing.",
+      "helps": "parts suppliers, which can expect more orders as the backlog is built.",
+      "hurts": null,
+      "sources": []
+    },
+    {
+      "id": "sample-steel-duty",
+      "sample": true,
+      "type": "Theme",
+      "status": null,
+      "headline": "Placeholder Tool Works says a proposed steel duty would raise its costs",
+      "written": "2026-12-22",
+      "what": "Placeholder Tool Works, an invented maker of hand tools and workshop equipment, said a proposed duty on imported steel would raise its costs. A duty is a tax collected when goods enter the country. The importer pays it, and sellers at home can then charge more too.",
+      "why": "Timing matters. Placeholder sells much of its equipment under contracts that fix the price for a year, so it cannot pass on a higher steel cost until those contracts are renewed. Until then profit absorbs it. A company that prices each order as it arrives can adjust sooner.",
+      "helps": "steel makers at home, which would face less price pressure from imports.",
+      "hurts": "tool and equipment makers with fixed-price orders, whose costs rise before their prices can.",
+      "sources": []
+    },
+    {
+      "id": "sample-supply-sale",
+      "sample": true,
+      "type": "Deal",
+      "status": "Reported",
+      "headline": "Demo Building Supply is reported to be exploring a sale",
+      "written": "2026-12-22",
+      "what": "Demo Building Supply, an invented seller of roofing, drywall and lumber to contractors, is exploring a sale, according to a made-up report. The price is not disclosed. The company has not commented, and no buyer has been named.",
+      "why": "A sale process often starts with an adviser being hired, because the owner wants help preparing the records, finding buyers and making them compete. Talks can end without a deal. A buyer would be paying for branches near job sites, which take years to build.",
+      "helps": null,
+      "hurts": null,
+      "sources": []
+    }
+  ],
+  "company": {
+    "id": "sample-industrial-holdings",
+    "sample": true,
+    "name": "Example Industrial Holdings",
+    "ownership": "Private",
+    "subSector": "Machinery",
+    "size": null,
+    "whyFeatured": "On December 15, 2026, in this made-up example, Example Industrial Holdings agreed to buy Placeholder Pump Service, a repair business with 14 shops. The price was not disclosed. The deal shows where the company wants to grow: in repair work, which tends to hold up when customers stop buying new equipment.",
+    "whatItDoes": "Example makes industrial pumps and valves. Pumps move liquids through a plant, and valves start, stop and slow the flow. Its customers are water utilities, food processors and chemical plants. A failed pump can halt a production line, so buyers care how fast a part arrives as much as what it costs. It runs four factories and several service centers.",
+    "howItMakesMoney": [
+      "The first source of money is new equipment. Example wins an order, builds the pump or valve and is paid when it ships, with large custom jobs paid in stages. These sales rise and fall with how much customers spend on new plants and upgrades. Profit on each sale is modest, because buyers collect several bids.",
+      "The second is the aftermarket, meaning parts and service sold for equipment already in use. Every pump Example has shipped needs seals, bearings and overhauls for years afterward. Owners usually buy those from the original maker, because a part that does not fit can damage the machine. This work earns more per dollar of sales than new equipment and arrives more steadily. In this example it is 38 percent of sales but more than half of operating profit, meaning profit before interest and taxes."
+    ],
+    "written": "2026-12-22",
+    "sources": []
+  }
+}

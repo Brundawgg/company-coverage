@@ -1,0 +1,7 @@
+{
+  "id": "financial-sponsors",
+  "label": "Financial Sponsors",
+  "order": 8,
+  "enabled": false,
+  "home": false
+}

@@ -1,6 +1,7 @@
 // Reads the Federal Register and saves one snapshot per switched-on sector.
+// A run is all or nothing: if any part fails, the saved files stay as they were.
 // Usage: node scripts/fetch.mjs --state <folder>
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { parseArgs } from 'node:util';
@@ -18,16 +19,58 @@ async function requestDocuments(url, fetchImpl) {
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
   if (response.status !== 200) throw new Error(`HTTP ${response.status}`);
-  const body = await response.json();
-  if (!Number.isFinite(body?.count)) throw new Error('the answer has no numeric count');
-  // The source leaves out "results" when nothing matched.
-  const results = body.results ?? (body.count === 0 ? [] : null);
-  if (!Array.isArray(results)) throw new Error('the answer has a count but no results');
-  return results;
+
+  let body;
+  try {
+    body = await response.json();
+  } catch (error) {
+    if (!(error instanceof SyntaxError)) throw error;
+    throw new Error('bad body: not JSON', { cause: error });
+  }
+  if (!Number.isFinite(body?.count)) throw new Error('bad body: no numeric count');
+  // The source leaves out "results" when nothing matched, and only then.
+  if (body.count === 0) return [];
+  if (!Array.isArray(body.results) || body.results.length === 0) throw new Error('bad body: a count but no results');
+  return body.results;
+}
+
+// The notices saved by the last successful run, or none if there has not been one.
+function savedNotices(file) {
+  try {
+    return JSON.parse(readFileSync(file, 'utf8')).notices ?? [];
+  } catch (error) {
+    if (error.code === 'ENOENT') return [];
+    throw new Error('the saved snapshot cannot be read', { cause: error });
+  }
+}
+
+// Each file is written beside its target and then renamed, so a stopped run leaves no half-written file.
+function writeSnapshots(folder, snapshots) {
+  mkdirSync(folder, { recursive: true });
+  const files = snapshots.map((snapshot) => {
+    const target = path.join(folder, `${snapshot.sector}.json`);
+    return { target, temporary: `${target}.tmp`, text: `${JSON.stringify(snapshot, null, 2)}\n` };
+  });
+
+  try {
+    // Every temporary file is written before the first rename.
+    for (const { temporary, text } of files) writeFileSync(temporary, text);
+    for (const { temporary, target } of files) renameSync(temporary, target);
+  } catch (error) {
+    for (const { temporary } of files) {
+      try {
+        rmSync(temporary, { force: true });
+      } catch {
+        // The first error is the one worth reporting.
+      }
+    }
+    throw error;
+  }
 }
 
 export async function run({ stateDir, sectors = loadSectors(), fetchImpl = fetch, now = new Date(), pauseMs = 1000 }) {
-  const snapshots = [];
+  // First, ask for everything, one request at a time, and hold the answers in memory.
+  const answers = [];
   let requests = 0;
 
   for (const sector of sectors.filter((entry) => entry.enabled)) {
@@ -38,21 +81,30 @@ export async function run({ stateDir, sectors = loadSectors(), fetchImpl = fetch
       try {
         results.push({ query, documents: await requestDocuments(queryUrl(query, since), fetchImpl) });
       } catch (error) {
-        throw new Error(`${sector.id}: the "${query.group}" query failed (${error.message})`, { cause: error });
+        // No retry here. The next scheduled run is the retry.
+        const reason = error.name === 'TimeoutError' ? 'timed out' : error.message;
+        throw new Error(`${sector.id}: the "${query.group}" query failed (${reason})`, { cause: error });
       }
     }
-    snapshots.push({
-      sector: sector.id,
-      lastUpdated: now.toISOString(),
-      notices: selectNotices(results, sector.headlines),
-    });
+    answers.push({ sector, results });
   }
 
-  // Written only after every query succeeded, so a failed run changes nothing.
+  // Second, choose each sector's notices.
   const folder = path.join(stateDir, 'headlines');
-  mkdirSync(folder, { recursive: true });
+  const snapshots = answers.map(({ sector, results }) => {
+    try {
+      let notices = selectNotices(results, sector.headlines);
+      // When nothing matches, the earlier notices stay, each with its own date.
+      if (notices.length === 0) notices = savedNotices(path.join(folder, `${sector.id}.json`));
+      return { sector: sector.id, lastUpdated: now.toISOString(), notices };
+    } catch (error) {
+      throw new Error(`${sector.id}: ${error.message}`, { cause: error });
+    }
+  });
+
+  // Last, write. Nothing is touched unless every request and every choice succeeded.
+  writeSnapshots(folder, snapshots);
   for (const snapshot of snapshots) {
-    writeFileSync(path.join(folder, `${snapshot.sector}.json`), `${JSON.stringify(snapshot, null, 2)}\n`);
     console.log(`${snapshot.sector}: ${snapshot.notices.length} notices, updated ${snapshot.lastUpdated}`);
   }
 }
