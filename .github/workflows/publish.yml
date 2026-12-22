@@ -1,0 +1,70 @@
+# Refreshes the headlines, builds the page, checks it and publishes it.
+name: publish
+
+on:
+  # GitHub skips most scheduled slots, so there are many of them.
+  # Phase 3 adds an outside clock that starts this job through workflow_dispatch.
+  schedule:
+    - cron: "7,37 6-21 * * 1-5"
+      timezone: "America/New_York"
+    - cron: "23 9,17 * * 0,6"
+      timezone: "America/New_York"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["src/**", "scripts/**", "config/**", "content/**", ".github/workflows/**"]
+
+permissions: {}
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # only to push the data branch
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # This checkout keeps its sign-in (the default), because the last step pushes from this folder.
+      - uses: actions/checkout@v7
+        with:
+          ref: data
+          path: state
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node --test
+      # A change to the code reuses the saved headlines, so it never fakes a fresh update.
+      - if: github.event_name != 'push'
+        run: node scripts/fetch.mjs --state state
+      - run: node scripts/build.mjs --state state --out dist
+      - run: node scripts/check.mjs dist
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      - if: github.event_name != 'push'
+        run: |
+          cd state
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "data: $GITHUB_EVENT_NAME run $GITHUB_RUN_ID"
+          git push
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

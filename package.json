@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fetch": "node scripts/fetch.mjs --state state",
+    "build": "node scripts/build.mjs --state state --out dist",
+    "verify": "node --test && node scripts/build.mjs --state test/fixtures/state --out dist && node scripts/check.mjs dist"
+  }
+}

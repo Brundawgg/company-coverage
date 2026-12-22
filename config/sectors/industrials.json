@@ -1,0 +1,28 @@
+{
+  "id": "industrials",
+  "label": "Industrials",
+  "order": 6,
+  "enabled": true,
+  "home": true,
+  "subSectors": [
+    { "id": "aerospace-and-defense", "label": "Aerospace and defense" },
+    { "id": "machinery", "label": "Machinery" },
+    { "id": "building-products", "label": "Building products" },
+    { "id": "transportation-and-logistics", "label": "Transportation and logistics" },
+    { "id": "distribution", "label": "Distribution" },
+    { "id": "business-services", "label": "Business services" }
+  ],
+  "headlines": {
+    "lookbackDays": 45,
+    "maxItems": 5,
+    "exclude": "airworthiness directives|airspace|area navigation|information collection|submission (for|to) (omb|the office)|sunshine act|public meeting|special permit|temporary denial|denying export|denial of export|petition for (waiver|exemption)|environmental impact|technical amendment|correction|privacy act|system of records",
+    "queries": [
+      {
+        "group": "aero_defense",
+        "types": ["RULE", "PRORULE"],
+        "agencies": ["industry-and-security-bureau", "defense-acquisition-regulations-system", "defense-department", "state-department"],
+        "include": "\\bexport|\\barms\\b|munitions|defense|\\bspace\\b|aircraft|entity list|industrial base"
+      }
+    ]
+  }
+}

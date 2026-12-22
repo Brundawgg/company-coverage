@@ -1,0 +1,34 @@
+{
+  "sector": "industrials",
+  "lastUpdated": "2026-12-21T21:30:00.000Z",
+  "notices": [
+    {
+      "id": "2026-25903",
+      "title": "Export Administration Regulations: Combined Space Reform (CSR)",
+      "agency": "Industry and Security Bureau",
+      "published": "2026-12-21",
+      "url": "https://www.federalregister.gov/documents/2026/12/21/2026-25903/export-administration-regulations-combined-space-reform-csr"
+    },
+    {
+      "id": "2026-25902",
+      "title": "International Traffic in Arms Regulations: U.S. Munitions List Categories IV and XV",
+      "agency": "State Department",
+      "published": "2026-12-21",
+      "url": "https://www.federalregister.gov/documents/2026/12/21/2026-25902/international-traffic-in-arms-regulations-us-munitions-list-categories-iv-and-xv"
+    },
+    {
+      "id": "2026-25027",
+      "title": "Revisions to Syria's Country Group Status Under the Export Administration Regulations",
+      "agency": "Industry and Security Bureau",
+      "published": "2026-12-10",
+      "url": "https://www.federalregister.gov/documents/2026/12/10/2026-25027/revisions-to-syrias-country-group-status-under-the-export-administration-regulations"
+    },
+    {
+      "id": "2026-23999",
+      "title": "Additions to the Entity List",
+      "agency": "Industry and Security Bureau",
+      "published": "2026-11-25",
+      "url": "https://www.federalregister.gov/documents/2026/11/25/2026-23999/additions-to-the-entity-list"
+    }
+  ]
+}
