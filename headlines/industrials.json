@@ -1,20 +1,20 @@
 {
   "sector": "industrials",
-  "lastUpdated": "2026-12-23T03:16:31.460Z",
+  "lastUpdated": "2026-12-23T17:50:30.030Z",
   "notices": [
+    {
+      "id": "2026-26135",
+      "title": "Passenger Equipment Safety Standards; Standards for High-Speed Trainsets",
+      "agency": "Federal Railroad Administration",
+      "published": "2026-12-23",
+      "url": "https://www.federalregister.gov/documents/2026/12/23/2026-26135/passenger-equipment-safety-standards-standards-for-high-speed-trainsets"
+    },
     {
       "id": "2026-26037",
       "title": "Updating Docket Clerk Address and Other Miscellaneous Revisions",
       "agency": "Federal Railroad Administration",
       "published": "2026-12-22",
       "url": "https://www.federalregister.gov/documents/2026/12/22/2026-26037/updating-docket-clerk-address-and-other-miscellaneous-revisions"
-    },
-    {
-      "id": "2026-26027",
-      "title": "Removing the Freight Car Wheel Discoloration Defect and the Accompanying “H” Stencil Requirement",
-      "agency": "Federal Railroad Administration",
-      "published": "2026-12-22",
-      "url": "https://www.federalregister.gov/documents/2026/12/22/2026-26027/removing-the-freight-car-wheel-discoloration-defect-and-the-accompanying-h-stencil-requirement"
     },
     {
       "id": "2026-26009",
