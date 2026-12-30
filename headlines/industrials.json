@@ -1,20 +1,27 @@
 {
   "sector": "industrials",
-  "lastUpdated": "2026-12-30T00:23:08.274Z",
+  "lastUpdated": "2026-12-30T07:07:12.442Z",
   "notices": [
+    {
+      "id": "2026-26454",
+      "title": "Notice of Request for Public Comments on Section 232 National Security Investigation of Imports of Batteries and Their Derivatives, Extension of Comment Period",
+      "agency": "Industry and Security Bureau",
+      "published": "2026-12-29",
+      "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26454/notice-of-request-for-public-comments-on-section-232-national-security-investigation-of-imports-of"
+    },
+    {
+      "id": "2026-26384",
+      "title": "Pipeline Safety: Adjust Annual Report Deadlines",
+      "agency": "Pipeline and Hazardous Materials Safety Administration",
+      "published": "2026-12-29",
+      "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26384/pipeline-safety-adjust-annual-report-deadlines"
+    },
     {
       "id": "2026-26340",
       "title": "Hazardous Materials: Harmonization With International Standards",
       "agency": "Pipeline and Hazardous Materials Safety Administration",
       "published": "2026-12-28",
       "url": "https://www.federalregister.gov/documents/2026/12/28/2026-26340/hazardous-materials-harmonization-with-international-standards"
-    },
-    {
-      "id": "2026-26327",
-      "title": "Petition for Rulemaking To Consider Amendments to Regulations Governing Interim Use of Rights-of-Way as Trails",
-      "agency": "Surface Transportation Board",
-      "published": "2026-12-28",
-      "url": "https://www.federalregister.gov/documents/2026/12/28/2026-26327/petition-for-rulemaking-to-consider-amendments-to-regulations-governing-interim-use-of-rights-of-way"
     },
     {
       "id": "2026-26009",
@@ -29,13 +36,6 @@
       "agency": "Industry and Security Bureau",
       "published": "2026-12-21",
       "url": "https://www.federalregister.gov/documents/2026/12/21/2026-25903/export-administration-regulations-combined-space-reform-csr"
-    },
-    {
-      "id": "2026-25746",
-      "title": "Certain Corrosion-Resistant Steel Products From the Republic of Korea: Preliminary Affirmative Determination of Circumvention of the Antidumping Duty and Countervailing Duty Orders",
-      "agency": "International Trade Administration",
-      "published": "2026-12-18",
-      "url": "https://www.federalregister.gov/documents/2026/12/18/2026-25746/certain-corrosion-resistant-steel-products-from-the-republic-of-korea-preliminary-affirmative"
     }
   ]
 }
